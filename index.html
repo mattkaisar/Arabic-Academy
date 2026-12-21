@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="A personal, local-first learning academy for Arabic literacy, Egyptian Arabic and Modern Standard Arabic.">
+  <title>Arabic Academy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to learning content</a>
+  <div id="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brandmark arabic" lang="ar">ع</span><span><strong>Arabic Academy</strong><small>الأكاديمية العربية</small></span></a>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom"><button class="settings-link" data-go="settings"><span class="navicon">⚙</span> Settings</button><div class="storage"><span class="status-dot"></span> Progress stays on this device</div></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="mobile-brand"><span class="brandmark arabic" lang="ar">ع</span><strong>Arabic Academy</strong></div><div id="breadcrumb">Home</div><div class="top-actions"><button class="quiet icon-button" id="audioStatus" data-go="settings" title="Audio and settings" aria-label="Audio and settings">◖))</button><button class="quiet icon-button" data-go="settings" aria-label="Settings" title="Settings">⚙</button></div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer">Personal Arabic Academy <span>·</span> Local-first learning</footer>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog"><div id="dialogBody"></div><button class="quiet dialog-close" data-action="close-dialog" aria-label="Close dialog">×</button></dialog>
+  <noscript>This application requires JavaScript to run learning exercises and save progress.</noscript>
+</body>
+</html>
