@@ -1,5 +1,5 @@
-const CACHE='arabic-academy-core-v1';
-const CORE=['./','./index.html','./style.css','./content.js','./model.js','./app.js','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+const CACHE='arabic-academy-core-v1.1';
+const CORE=['./','./index.html','./style.css','./content.js','./model.js','./alphabet.js','./sync.js','./app.js','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('arabic-academy-core-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(req.mode==='navigate'){try{const response=await fetch(req);if(response.ok)await cache.put('./index.html',response.clone());return response;}catch{return await cache.match('./index.html')||Response.error();}}const cached=await cache.match(req,{ignoreSearch:true});if(cached)return cached;try{return await fetch(req);}catch{return Response.error();}})());});

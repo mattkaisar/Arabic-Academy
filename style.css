@@ -16,3 +16,22 @@ dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface)
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:540px){.list-row .number~.ar{display:none}.hero-ar{font-size:clamp(48px,15vw,72px);max-width:100%;padding:0 12px}.reading-card .ar{overflow-wrap:anywhere}}
 @media print{main:has(.print-sheet)>:not(.print-sheet){display:none!important}main:has(.print-sheet) .print-sheet{display:block!important}}
+/* Letter retention lab: large touch targets and non-color-only state labels. */
+.alpha-filters,.alpha-ref{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.alpha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px}
+.alpha-letter{min-height:86px;border:1px solid var(--line,#a6b1a9);border-radius:12px;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:6px;cursor:pointer}
+.alpha-letter .ar{font-size:2.15rem;line-height:1.4}
+.alpha-letter small{font-size:.65rem;line-height:1.15;text-align:center}
+.alpha-letter.selected{outline:2px solid #ad7331;outline-offset:1px;background:color-mix(in srgb,#ad7331 14%,transparent)}
+.alpha-letter.selected:after{content:"✓";position:absolute;top:2px;right:6px;font-size:.8rem;font-weight:700}
+.alpha-dot{width:7px;height:7px;border-radius:50%;background:#999;margin:2px}
+.alpha-learning .alpha-dot{background:#8d9bc7}.alpha-strong .alpha-dot{background:#6ea68a}.alpha-mastered .alpha-dot{background:#38785e}.alpha-review .alpha-dot{background:#c98746}
+.alpha-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.alpha-config label{display:block;font-size:.85rem;margin-bottom:6px;font-weight:600}
+.alpha-config select,.alpha-config input{width:100%}
+.alpha-word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.alpha-word{border:1px solid var(--line,#a6b1a9);border-radius:12px;padding:12px}
+.alpha-meaning{min-height:2.2em;text-align:center}.alpha-word .row{flex-wrap:wrap}
+.alpha-saved,.audio-option{display:flex;align-items:center;gap:6px}.audio-option .option{flex:1}
+.sync-status{font-size:.75rem;white-space:nowrap}
+@media(max-width:520px){.alpha-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.alpha-letter{min-height:80px}.alpha-word-grid{grid-template-columns:1fr 1fr}.alpha-word{padding:8px}.sync-status{max-width:92px;white-space:normal;line-height:1.1}.alpha-filters{gap:5px}.alpha-filters button{padding:8px}}

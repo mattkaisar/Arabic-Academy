@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="content.js"></script>
   <script defer src="model.js"></script>
+  <script defer src="alphabet.js"></script>
+  <script defer src="sync.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -21,10 +23,10 @@
     <aside class="sidebar">
       <a class="brand" href="#home"><span class="brandmark arabic" lang="ar">ع</span><span><strong>Arabic Academy</strong><small>الأكاديمية العربية</small></span></a>
       <nav id="navigation" aria-label="Main navigation"></nav>
-      <div class="sidebar-bottom"><button class="settings-link" data-go="settings"><span class="navicon">⚙</span> Settings</button><div class="storage"><span class="status-dot"></span> Progress stays on this device</div></div>
+      <div class="sidebar-bottom"><button class="settings-link" data-go="settings"><span class="navicon">⚙</span> Settings</button><div class="storage"><span class="status-dot"></span> <span id="storageStatus">Progress stays on this device</span></div></div>
     </aside>
     <div class="workspace">
-      <header class="topbar"><div class="mobile-brand"><span class="brandmark arabic" lang="ar">ع</span><strong>Arabic Academy</strong></div><div id="breadcrumb">Home</div><div class="top-actions"><button class="quiet icon-button" id="audioStatus" data-go="settings" title="Audio and settings" aria-label="Audio and settings">◖))</button><button class="quiet icon-button" data-go="settings" aria-label="Settings" title="Settings">⚙</button></div></header>
+      <header class="topbar"><div class="mobile-brand"><span class="brandmark arabic" lang="ar">ع</span><strong>Arabic Academy</strong></div><div id="breadcrumb">Home</div><div class="top-actions"><button class="quiet sync-status" id="syncStatus" data-go="settings">Local only</button><button class="quiet icon-button" id="audioStatus" data-go="settings" title="Audio and settings" aria-label="Audio and settings">◖))</button><button class="quiet icon-button" data-go="settings" aria-label="Settings" title="Settings">⚙</button></div></header>
       <main id="main" tabindex="-1"></main>
       <footer class="footer">Personal Arabic Academy <span>·</span> Local-first learning</footer>
     </div>
