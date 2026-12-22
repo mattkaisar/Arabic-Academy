@@ -1,21 +1,25 @@
 <!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="paper" data-direction="hybrid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3ec">
+  <meta name="theme-color" content="#17364f">
   <meta name="description" content="A personal, local-first learning academy for Arabic literacy, Egyptian Arabic and Modern Standard Arabic.">
   <title>Arabic Academy</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="icon" href="assets/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="content.js"></script>
-  <script defer src="model.js"></script>
-  <script defer src="alphabet.js"></script>
-  <script defer src="sync.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="release-1.2.0-rc.2/style.css">
+  <link rel="stylesheet" href="release-1.2.0-rc.2/design.css">
+  <script defer src="release-1.2.0-rc.2/content.js"></script>
+  <script defer src="release-1.2.0-rc.2/model.js"></script>
+  <script defer src="release-1.2.0-rc.2/alphabet.js"></script>
+  <script defer src="release-1.2.0-rc.2/sync.js"></script>
+  <script defer src="release-1.2.0-rc.2/release.js"></script>
+  <script defer src="release-1.2.0-rc.2/pronunciation.js"></script>
+  <script defer src="release-1.2.0-rc.2/reading-studio.js"></script>
+  <script defer src="release-1.2.0-rc.2/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to learning content</a>
@@ -28,7 +32,7 @@
     <div class="workspace">
       <header class="topbar"><div class="mobile-brand"><span class="brandmark arabic" lang="ar">ع</span><strong>Arabic Academy</strong></div><div id="breadcrumb">Home</div><div class="top-actions"><button class="quiet sync-status" id="syncStatus" data-go="settings">Local only</button><button class="quiet icon-button" id="audioStatus" data-go="settings" title="Audio and settings" aria-label="Audio and settings">◖))</button><button class="quiet icon-button" data-go="settings" aria-label="Settings" title="Settings">⚙</button></div></header>
       <main id="main" tabindex="-1"></main>
-      <footer class="footer">Personal Arabic Academy <span>·</span> Local-first learning</footer>
+      <footer class="footer">Personal Arabic Academy <span>·</span> Local-first learning <span>·</span> <span id="releaseFooter"></span></footer>
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite" hidden></div>
