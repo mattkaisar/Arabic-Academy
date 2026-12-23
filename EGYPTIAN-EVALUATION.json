@@ -1,0 +1,811 @@
+{
+  "dictionarySurfaceForms": 829,
+  "groups": {
+    "Dialogue (development-informed)": {
+      "total": 33,
+      "recognized": 33,
+      "auto": 28,
+      "correct": 28,
+      "wrong": 0,
+      "ambiguous": 5,
+      "unknown": 0
+    },
+    "Public social post (limited holdout)": {
+      "total": 23,
+      "recognized": 12,
+      "auto": 12,
+      "correct": 12,
+      "wrong": 0,
+      "ambiguous": 0,
+      "unknown": 11
+    },
+    "Authored stress test": {
+      "total": 43,
+      "recognized": 38,
+      "auto": 34,
+      "correct": 34,
+      "wrong": 0,
+      "ambiguous": 4,
+      "unknown": 5
+    }
+  },
+  "samples": [
+    {
+      "kind": "Dialogue (development-informed)",
+      "source": "https://cleolingo.com/egyptian-arabic-conversation-22/",
+      "text": "ايه الكلام النهاردة، رايح الجيم امتى؟",
+      "detail": [
+        {
+          "word": "ايه",
+          "expected": "eeh",
+          "actual": "eeh",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "الكلام",
+          "expected": "il-kalaam",
+          "actual": "il-kalaam",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "النهاردة،",
+          "expected": "in-nahaarda",
+          "actual": "in-nahaarda",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "رايح",
+          "expected": "raayiḥ",
+          "actual": "raayiḥ",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "الجيم",
+          "expected": "il-giim",
+          "actual": "il-giim",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "امتى؟",
+          "expected": "imta",
+          "actual": "imta",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Dialogue (development-informed)",
+      "source": "https://cleolingo.com/egyptian-arabic-conversation-22/",
+      "text": "غالبا على 4 العصر كده، هتيجي؟",
+      "detail": [
+        {
+          "word": "غالبا",
+          "expected": "ghaaliban",
+          "actual": "ghaaliban",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "على",
+          "expected": "ʿala",
+          "actual": "ʿala",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "العصر",
+          "expected": "il-ʿaṣr",
+          "actual": "il-ʿaṣr",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "كده،",
+          "expected": "kida",
+          "actual": "kida",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "هتيجي؟",
+          "expected": "hatiigi",
+          "actual": "hatiigi",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Dialogue (development-informed)",
+      "source": "https://cleolingo.com/egyptian-arabic-conversation-12/",
+      "text": "ياسطى انت مبتردش عليا ليه؟؟ بكلمك من الصبح",
+      "detail": [
+        {
+          "word": "ياسطى",
+          "expected": "ya usṭa",
+          "actual": "ya usṭa",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "انت",
+          "expected": "inta",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "مبتردش",
+          "expected": "mabitruddish",
+          "actual": "mabitruddish",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "عليا",
+          "expected": "ʿalayya",
+          "actual": "ʿalayya",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "ليه؟",
+          "expected": "leeh",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "بكلمك",
+          "expected": "bakallimak",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "من",
+          "expected": "min",
+          "actual": "min",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "الصبح",
+          "expected": "iṣ-ṣubḥ",
+          "actual": "iṣ-ṣubḥ",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Dialogue (development-informed)",
+      "source": "https://cleolingo.com/egyptian-arabic-conversation-18/",
+      "text": "انا في الطريق اهو داخل على المكتب",
+      "detail": [
+        {
+          "word": "انا",
+          "expected": "ana",
+          "actual": "ana",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "في",
+          "expected": "fii",
+          "actual": "fii",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "الطريق",
+          "expected": "iṭ-ṭariiʾ",
+          "actual": "iṭ-ṭariiʾ",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "اهو",
+          "expected": "ahu",
+          "actual": "ahu",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "داخل",
+          "expected": "daakhil",
+          "actual": "daakhil",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "على",
+          "expected": "ʿala",
+          "actual": "ʿala",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "المكتب",
+          "expected": "il-maktab",
+          "actual": "il-maktab",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Dialogue (development-informed)",
+      "source": "https://cleolingo.com/egyptian-arabic-conversation-18/",
+      "text": "طب خلاص انجز علشان هو عايزك ضروري",
+      "detail": [
+        {
+          "word": "طب",
+          "expected": "ṭab",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "خلاص",
+          "expected": "khalaaṣ",
+          "actual": "khalaaṣ",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "انجز",
+          "expected": "ingiz",
+          "actual": "ingiz",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "علشان",
+          "expected": "ʿashaan",
+          "actual": "ʿashaan",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "هو",
+          "expected": "huwwa",
+          "actual": "huwwa",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "عايزك",
+          "expected": "ʿayzak",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "ضروري",
+          "expected": "ḍaruuri",
+          "actual": "ḍaruuri",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Public social post (limited holdout)",
+      "source": "https://www.reddit.com/r/EgyptianExpats/comments/1lbwlsy/",
+      "text": "حد يعرف لو في حد راجع من السعودية على مصر قريب؟",
+      "detail": [
+        {
+          "word": "حد",
+          "expected": "ḥadd",
+          "actual": "ḥadd",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "يعرف",
+          "expected": "yiʿraf",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "لو",
+          "expected": "law",
+          "actual": "law",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "في",
+          "expected": "fii",
+          "actual": "fii",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "حد",
+          "expected": "ḥadd",
+          "actual": "ḥadd",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "راجع",
+          "expected": "raagiʿ",
+          "actual": "raagiʿ",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "من",
+          "expected": "min",
+          "actual": "min",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "السعودية",
+          "expected": "is-saʿuudiyya",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "على",
+          "expected": "ʿala",
+          "actual": "ʿala",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "مصر",
+          "expected": "maṣr",
+          "actual": "maṣr",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "قريب؟",
+          "expected": "ʾariib",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        }
+      ]
+    },
+    {
+      "kind": "Public social post (limited holdout)",
+      "source": "https://www.reddit.com/r/askegypt/comments/1stlw1p/",
+      "text": "لكن الفكرة ان مصر بمقارنة بدول تانية فعلا متدنية في حجات كتير",
+      "detail": [
+        {
+          "word": "لكن",
+          "expected": "laakin",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "الفكرة",
+          "expected": "il-fikra",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "ان",
+          "expected": "inn",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "مصر",
+          "expected": "maṣr",
+          "actual": "maṣr",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "بمقارنة",
+          "expected": "bimuʾaarna",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "بدول",
+          "expected": "biduwal",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "تانية",
+          "expected": "tanya",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "فعلا",
+          "expected": "fiʿlan",
+          "actual": "fiʿlan",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "متدنية",
+          "expected": "mitdanniya",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "في",
+          "expected": "fii",
+          "actual": "fii",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "حجات",
+          "expected": "ḥagaat",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "كتير",
+          "expected": "kitiir",
+          "actual": "kitiir",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Authored stress test",
+      "source": "Original",
+      "text": "انا بروح الشغل وبعدين هروح البيت. بتكتب جواب وبيكتب رسالة.",
+      "detail": [
+        {
+          "word": "انا",
+          "expected": "ana",
+          "actual": "ana",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "بروح",
+          "expected": "baruuḥ",
+          "actual": "baruuḥ",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "الشغل",
+          "expected": "ish-shughl",
+          "actual": "ish-shughl",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "وبعدين",
+          "expected": "wibaʿdeen",
+          "actual": "wibaʿdeen",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "هروح",
+          "expected": "haruuḥ",
+          "actual": "haruuḥ",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "البيت.",
+          "expected": "il-beet",
+          "actual": "il-beet",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "بتكتب",
+          "expected": "bitiktib",
+          "actual": "bitiktib",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "جواب",
+          "expected": "gawaab",
+          "actual": "gawaab",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "وبيكتب",
+          "expected": "wibiyiktib",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "رسالة.",
+          "expected": "risaala",
+          "actual": "risaala",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Authored stress test",
+      "source": "Original",
+      "text": "عندنا كتابي وبيتي وعندك كتابك. أنا ماعرفش فين كتابه.",
+      "detail": [
+        {
+          "word": "عندنا",
+          "expected": "ʿandina",
+          "actual": "ʿandina",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "كتابي",
+          "expected": "kitaabi",
+          "actual": "kitaabi",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "وبيتي",
+          "expected": "wibeeti",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "وعندك",
+          "expected": "wiʿandak",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "كتابك.",
+          "expected": "kitaabak",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "أنا",
+          "expected": "ana",
+          "actual": "ana",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "ماعرفش",
+          "expected": "maʿrafsh",
+          "actual": "maʿrafsh",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "فين",
+          "expected": "feen",
+          "actual": "feen",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "كتابه.",
+          "expected": "kitaabo",
+          "actual": "kitaabo",
+          "status": "correct",
+          "origin": "inferred"
+        }
+      ]
+    },
+    {
+      "kind": "Authored stress test",
+      "source": "Original",
+      "text": "هو كتب كتاب. دي كتب. علم مصر جميل.",
+      "detail": [
+        {
+          "word": "هو",
+          "expected": "huwwa",
+          "actual": "huwwa",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "كتب",
+          "expected": "katab",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "كتاب.",
+          "expected": "kitaab",
+          "actual": "kitaab",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "دي",
+          "expected": "di",
+          "actual": "di",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "كتب.",
+          "expected": "kutub",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "علم",
+          "expected": "ʿalam",
+          "actual": null,
+          "status": "ambiguous",
+          "origin": "unknown"
+        },
+        {
+          "word": "مصر",
+          "expected": "maṣr",
+          "actual": "maṣr",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "جميل.",
+          "expected": "gamiil",
+          "actual": "gamiil",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    },
+    {
+      "kind": "Authored stress test",
+      "source": "Original",
+      "text": "إنتي عايزة شوية مية؟ ايوه معلش لسه مستنية.",
+      "detail": [
+        {
+          "word": "إنتي",
+          "expected": "inti",
+          "actual": "inti",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "عايزة",
+          "expected": "ʿayza",
+          "actual": "ʿayza",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "شوية",
+          "expected": "shuwayya",
+          "actual": "shuwayya",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "مية؟",
+          "expected": "mayya",
+          "actual": "mayya",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "ايوه",
+          "expected": "aywa",
+          "actual": "aywa",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "معلش",
+          "expected": "maʿlish",
+          "actual": "maʿlish",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "لسه",
+          "expected": "lissa",
+          "actual": "lissa",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "مستنية.",
+          "expected": "mistanniyya",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        }
+      ]
+    },
+    {
+      "kind": "Authored stress test",
+      "source": "Original",
+      "text": "بتيجي امتى؟ هتروحوا فين؟ عندها فلوس ومعانا وقت.",
+      "detail": [
+        {
+          "word": "بتيجي",
+          "expected": "bitiigi",
+          "actual": "bitiigi",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "امتى؟",
+          "expected": "imta",
+          "actual": "imta",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "هتروحوا",
+          "expected": "hatruuḥu",
+          "actual": "hatruuḥu",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "فين؟",
+          "expected": "feen",
+          "actual": "feen",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "عندها",
+          "expected": "ʿandaha",
+          "actual": "ʿandaha",
+          "status": "correct",
+          "origin": "inferred"
+        },
+        {
+          "word": "فلوس",
+          "expected": "filuus",
+          "actual": "filuus",
+          "status": "correct",
+          "origin": "validated"
+        },
+        {
+          "word": "ومعانا",
+          "expected": "wimaʿaana",
+          "actual": null,
+          "status": "unsupported",
+          "origin": "unknown"
+        },
+        {
+          "word": "وقت.",
+          "expected": "waʾt",
+          "actual": "waʾt",
+          "status": "correct",
+          "origin": "validated"
+        }
+      ]
+    }
+  ]
+}

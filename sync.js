@@ -10,7 +10,7 @@ const clone=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>JSON.stringify(a)===JSON.
 const uid=()=>globalThis.crypto?.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}};
 const write=(key,v)=>{localStorage.setItem(key,JSON.stringify(v));};
-const maps=['lessons','read','notes','letterSets','settings','alphabetPrefs'];
+const maps=['lessons','read','notes','letterSets','settings','alphabetPrefs','pronunciationCorrections'];
 const arrays=['writing','assessments','imports'];
 const arrayKey=(k,v)=>k==='imports'?v.id:JSON.stringify(v);
 const union=(a,b)=>[...new Set([...a,...b])];
@@ -22,7 +22,7 @@ function mergeLegacy(...states){
   for(const [k,v] of Object.entries(b.days)){const a=s.days[k]||{seconds:0,answers:0,correct:0};const correct=Math.max(a.correct,v.correct);s.days[k]={seconds:Math.max(a.seconds,v.seconds),correct,answers:correct+Math.max(a.answers-a.correct,v.answers-v.correct)};}
   for(const [k,v] of Object.entries(b.reviews)){const a=s.reviews[k];if(!a||((v.history.at(-1)?.at||v.due)>=(a.history.at(-1)?.at||a.due)))s.reviews[k]=clone(v);}
   for(const k of ['lessons','read','letterSets'])for(const [id,v] of Object.entries(b[k]))s[k][id]=maxDate(s[k][id],v);
-  Object.assign(s.notes,clone(b.notes));
+  Object.assign(s.notes,clone(b.notes));Object.assign(s.pronunciationCorrections,clone(b.pronunciationCorrections));
   // A fresh device contributes defaults, not intentional preference changes.
   // Later explicit changes (including resetting a preference to its default)
   // are still applied as ordered patch events.

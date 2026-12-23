@@ -11,7 +11,7 @@ const literal=[
 'ayna','mataa','limaadhaa','kayfa','al-aan','ghadan','ams','uriidu','dhahaba','ʿamila','qaraʾa','kataba','suʾaal','jawaab','waaḍiḥ','ṣaʿb','sahl','muʿallim','taqriir','bayaan','aʿlana','afaada','awḍaḥa','nafaa','maṣdar','natiijah','awwaliyy','daliil','iḥtimaal','mustaqill','maʿa dhaalika','binaaʾan ʿalaa','muqaaranah','taḥliil','mawqif','munaaqashah','taṭwiir','baḥth','taqniyyah','ṭaaqah','biiʾah','al-injiil','al-kitaab al-muqaddas','mazmuur','ṣalaah','tawbah','niʿmah','raḥmah','qiyaamah','rajaaʾ','iimaan','kaniisah','qidd iis'.replace(' ',''),'laahuut','maḥabbah'];
 const clean=s=>String(s??'').normalize('NFC').replace(/^[\s،؛؟.,:!?«»"'()]+|[\s،؛؟.,:!?«»"'()]+$/g,'');
 const bare=s=>clean(s).replace(/[\u064b-\u0652\u0670]/g,'');
-const variety=t=>t==='egyptian'?'egyptian':'msa';
+const variety=t=>t==='mixed'||t==='unresolved'?null:t==='egyptian'?'egyptian':'msa';
 const key=(ar,t)=>variety(t)+'|'+clean(ar);
 const glossary=new Map();const vocab={};
 for(const v of C.vocab){const idx=Number(v.id.match(/v(\d+)$/)?.[1]);if(literal[idx]){vocab[v.id]=literal[idx];glossary.set(key(v.ar,v.track),literal[idx]);}}
@@ -44,7 +44,22 @@ const normalizeWord=s=>clean(s).replace(/[\u064b-\u0652\u0670\u0640]/g,'').repla
 function addDictionary(v){const k=variety(v.track)+'|'+normalizeWord(v.ar);if(!dict.has(k))dict.set(k,[]);const a=dict.get(k);if(!a.some(x=>x.en===v.en&&x.pronunciation===v.pronunciation))a.push(v);}
 for(const v of C.vocab)addDictionary({ar:v.ar,en:v.en,track:v.track,root:v.root||'',eg:v.eg||v.msa||'',pronunciation:vocab[v.id]||'',source:'Academy vocabulary'});
 for(const w of B.lexicon){const t=w.variety==='egyptian'?'egyptian':'msa';addDictionary({ar:w.ar,en:w.en,track:t,pronunciation:headwords[w.id]||'',source:'Alphabet word library'});}
-const candidates=(word,t)=>{const k=variety(t)+'|'+normalizeWord(word),all=dict.get(k)||[],exact=all.filter(v=>clean(v.ar)===clean(word));return exact.length?exact:all;};
-function suggested(word,t){const rows=candidates(word,t);const guides=[...new Set(rows.map(x=>x.pronunciation).filter(Boolean))];return guides.length===1?guides[0]:'';}
-window.AcademyPronunciation={lookup,vocab,alignment,sentences,clean,bare,variety,headwords,examplePron,vocabExample,candidates,suggested,normalizeWord,notation:'aa / ee / oo or ii / uu = long vowels; ḥ = ح, ʾ = hamza, ʿ = ع; dotted consonants are emphatic. MSA headwords are usually given in pause form; Egyptian guides reflect common Cairene speech. Dictionary matches are possibilities, not context-aware readings.'};
+// Keep the previous authored guides intact. Expanded guides are only available
+// in Egyptian mode and never introduce formal case endings.
+const oldCandidates=(word,t)=>{const v=variety(t);if(!v)return [];const all=dict.get(v+'|'+normalizeWord(word))||[],exact=all.filter(x=>clean(x.ar)===clean(word));return exact.length?exact:all;};
+const egKey=s=>String(s??'').normalize('NFC').replace(/^[^\p{Letter}\p{Mark}]+|[^\p{Letter}\p{Mark}]+$/gu,'').replace(/\u0640/g,'');
+const egEntries=word=>window.AcademyEgyptian?.entries.get(egKey(word))||[];
+const formalGuide=new Map([['هذا','haadhaa'],['هذه','haadhihi'],['ذلك','dhaalika'],['تلك','tilka'],['الذي','alladhii'],['التي','allatii'],['الذين','alladhiina'],['نحن','naḥnu'],['أنتم','antum'],['إنني','innanii'],['ليس','laysa'],['لم','lam'],['لن','lan'],['سوف','sawfa'],['أين','ayna'],['ماذا','maadhaa'],['كيف','kayfa'],['لماذا','limaadhaa'],['متى','mataa']]);
+function candidates(word,t){
+ if(t==='mixed'||t==='unresolved')return [];
+ if(t!=='egyptian'){const old=oldCandidates(word,t),p=formalGuide.get(egKey(word));return old.length?old:p?[{ar:egKey(word),pronunciation:p,en:'Formal grammatical word',track:'msa',origin:'dictionary',source:'Curated MSA function words'}]:[];}
+ const a=egEntries(word);if(a.length)return a;
+ // If explicit vowel marks are present, do not silently discard them.
+ const old=oldCandidates(word,t);return /[\u064b-\u0652\u0670]/u.test(egKey(word))?old.filter(x=>clean(x.ar)===clean(word)):old;
+}
+function suggested(word,t){const rows=candidates(word,t),guides=[...new Set(rows.map(x=>x.pronunciation).filter(Boolean))];return guides.length===1?guides[0]:'';}
+const formalMarkers=new Set(['هذا','هذه','ذلك','تلك','الذي','التي','الذين','نحن','أنتم','إنني','ليس','لم','لن','سوف','أين','ماذا','كيف','لماذا','متى','غداً','غدا']);
+function detect(word){const k=egKey(word),a=egEntries(word);if(a.length&&a.every(x=>x.marker)&&!formalMarkers.has(k))return 'egyptian';if(formalMarkers.has(k)&&formalGuide.has(k)&&!a.some(x=>x.marker))return 'msa';return 'unresolved';}
+function annotation(word,t){const rows=candidates(word,t),pron=suggested(word,t);return {pron,candidates:rows,origin:!pron?'unknown':rows.some(x=>x.origin==='validated')?'validated':rows.some(x=>x.origin==='inferred')?'inferred':'dictionary'};}
+window.AcademyPronunciation={lookup,vocab,alignment,sentences,clean,bare,variety,headwords,examplePron,vocabExample,candidates,suggested,annotation,detect,egKey,normalizeWord,notation:'aa / ee / oo or ii / uu = long vowels; ḥ = ح, ʾ = hamza, ʿ = ع; dotted consonants are emphatic. MSA headwords are usually given in pause form; Egyptian guides reflect common Cairene speech. Dictionary matches are possibilities, not context-aware readings.'};
 })();

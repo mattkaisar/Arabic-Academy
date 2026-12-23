@@ -222,3 +222,6 @@ html[data-direction=hybrid] .list-row .number{border-radius:10px!important}
 #studyRequestOutput{min-height:110px;font-size:13px}
 [hidden]{display:none!important}
 #aboutUpdates .card details{margin:12px 0}#aboutUpdates .card summary{cursor:pointer}
+
+/* Mixed reading: discreet word-level variety hints. */
+.token-variety{font-size:.65rem;line-height:1.1;letter-spacing:.04em;display:block;text-align:center;}

@@ -1,8 +1,8 @@
 /* Cache one coherent release; never intercept database requests or clear learning data. */
-const VERSION='1.2.0';
+const VERSION='1.3.0-eg.rc.1';
 const CACHE='arabic-academy-core-'+VERSION;
 const DIR='./release-'+VERSION+'/';
-const CORE=['./index.html','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...['style.css','design.css','content.js','model.js','alphabet.js','sync.js','release.js','pronunciation-expanded.js','pronunciation.js','reading-studio.js','app.js'].map(f=>DIR+f)];
+const CORE=['./index.html','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...['style.css','design.css','content.js','model.js','alphabet.js','sync.js','release.js','pronunciation-expanded.js','egyptian-dictionary.js','pronunciation.js','reading-studio.js','app.js'].map(f=>DIR+f)];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'}))))));
 // An update remains waiting while existing windows are open. Activate explicitly from Settings,
 // or naturally once all old windows close. Do not automatically reload an active lesson.
